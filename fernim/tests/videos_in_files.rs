@@ -5,7 +5,7 @@ use fernim::core::item::Kind;
 use fernim::core::timeline::Timeline;
 use fernim::file::{SceneFile, registry};
 use fernim::prelude::*;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::process::Command;
 
 /// A folder of its own with a video of two seconds, whose sound gets louder.
@@ -19,6 +19,11 @@ fn folder(name: &str) -> PathBuf {
     let made = Command::new("ffmpeg").args(args).arg(file).status();
     assert!(made.unwrap().success());
     dir
+}
+
+/// On Windows an `ffmpeg` that was just stopped can have the video open for a moment.
+fn remove(dir: &Path) {
+    let _ = std::fs::remove_dir_all(dir);
 }
 
 /// The pixels of each video that is seen at `t`, and where it is.
@@ -73,20 +78,17 @@ fn a_scene_with_videos_comes_back() {
     assert!(again.missing().is_empty());
     let clip: Option<Handle<fernim::video::Video>> = again.get("video_item");
     assert!(clip.is_some());
-    {
-        let (a, b) = (saved.scene.finish(), again.scene.finish());
-        assert_eq!(a.duration(), b.duration());
-        let mut t = 0.0;
-        while t < a.duration() {
-            assert_eq!(seen(&a, t).len(), 2, "at {t}");
-            assert!(seen(&a, t) == seen(&b, t), "at {t}\n{text}");
-            t += 0.13;
-        }
-        let (a, b) = (heard(&a), heard(&b));
-        assert!(a == b && a.iter().any(|x| x[0] > 0.2));
+    let (a, b) = (saved.scene.finish(), again.scene.finish());
+    assert_eq!(a.duration(), b.duration());
+    let mut t = 0.0;
+    while t < a.duration() {
+        assert_eq!(seen(&a, t).len(), 2, "at {t}");
+        assert!(seen(&a, t) == seen(&b, t), "at {t}\n{text}");
+        t += 0.13;
     }
-    // Windows does not remove a file that is being read, so the scenes are gone by now
-    std::fs::remove_dir_all(dir).unwrap();
+    let (a, b) = (heard(&a), heard(&b));
+    assert!(a == b && a.iter().any(|x| x[0] > 0.2));
+    remove(&dir);
 }
 
 #[test]
@@ -111,5 +113,5 @@ fn a_path_goes_from_the_folder_of_the_file() {
     let e = SceneFile::parse(&wrong).unwrap().record(&known);
     let e = e.err().unwrap().to_string();
     assert!(e.contains("there is no object `clap`"), "{e}");
-    std::fs::remove_dir_all(dir).unwrap();
+    remove(&dir);
 }
