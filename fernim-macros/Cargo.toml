@@ -1,0 +1,19 @@
+[package]
+name = "fernim-macros"
+description = "The #[scene] attribute and the #[derive(Visual)] of fernim"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+keywords = ["animation", "math", "fernim"]
+categories = ["graphics"]
+
+[lib]
+proc-macro = true
+
+[dependencies]
+syn = { version = "2", features = ["full"] }
+quote = "1"
+proc-macro2 = "1"

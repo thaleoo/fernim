@@ -1,0 +1,20 @@
+[package]
+name = "fernim-video"
+description = "Videos inside the scenes of fernim, with their sound"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+keywords = ["animation", "math", "fernim"]
+categories = ["graphics"]
+
+[dependencies]
+fernim-core.workspace = true
+fernim-audio.workspace = true
+serde = { version = "1", features = ["derive"], optional = true }
+
+[features]
+# To save the videos with their scenes: see `fernim_core::file`.
+files = ["dep:serde", "fernim-core/files"]

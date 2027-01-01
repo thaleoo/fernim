@@ -1,0 +1,20 @@
+[package]
+name = "fernim-fourier"
+description = "Figures drawn by vectors that turn, their Fourier series, for fernim"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+keywords = ["animation", "math", "fernim"]
+categories = ["graphics", "science"]
+
+[dependencies]
+fernim-core.workspace = true
+glam = "0.32"
+serde = { version = "1", features = ["derive"], optional = true }
+
+[features]
+# To save the drawings: see `fernim_core::file`.
+files = ["dep:serde", "fernim-core/files"]

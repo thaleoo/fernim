@@ -1,0 +1,44 @@
+{
+  "name": "fernim-snippets",
+  "displayName": "Fernim snippets",
+  "description": "Snippets for fernim, math animations written in Rust",
+  "version": "0.1.0",
+  "publisher": "thaleo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/thaleoo/fernim.git",
+    "directory": "editors/vscode"
+  },
+  "homepage": "https://github.com/thaleoo/fernim",
+  "bugs": {
+    "url": "https://github.com/thaleoo/fernim/issues"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Snippets"
+  ],
+  "keywords": [
+    "rust",
+    "animation",
+    "math",
+    "manim",
+    "fernim"
+  ],
+  "contributes": {
+    "snippets": [
+      {
+        "language": "rust",
+        "path": "./snippets/rust.json"
+      }
+    ]
+  },
+  "files": [
+    "snippets",
+    "icon.png",
+    "LICENSE"
+  ]
+}

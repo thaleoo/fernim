@@ -1,0 +1,46 @@
+[workspace]
+resolver = "3"
+members = ["fernim-core", "fernim-render", "fernim-svg", "fernim-text", "fernim-macros", "fernim", "fernim-player", "fernim-slides", "fernim-audio", "fernim-video", "fernim-dynamics", "fernim-stats", "fernim-rubik", "fernim-chemistry", "fernim-algorithms", "fernim-circuits", "fernim-physics", "fernim-geo", "fernim-bio", "fernim-waves", "fernim-fourier"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.92"
+authors = ["thaleo"]
+license = "MIT"
+repository = "https://github.com/thaleoo/fernim"
+
+# The version is what crates.io uses, and the path what is used here.
+[workspace.dependencies]
+fernim-algorithms = { version = "0.1.0", path = "fernim-algorithms" }
+fernim-audio = { version = "0.1.0", path = "fernim-audio" }
+fernim-bio = { version = "0.1.0", path = "fernim-bio" }
+fernim-chemistry = { version = "0.1.0", path = "fernim-chemistry" }
+fernim-circuits = { version = "0.1.0", path = "fernim-circuits" }
+fernim-core = { version = "0.1.0", path = "fernim-core" }
+fernim-dynamics = { version = "0.1.0", path = "fernim-dynamics" }
+fernim-fourier = { version = "0.1.0", path = "fernim-fourier" }
+fernim-geo = { version = "0.1.0", path = "fernim-geo" }
+fernim-macros = { version = "0.1.0", path = "fernim-macros" }
+fernim-physics = { version = "0.1.0", path = "fernim-physics" }
+fernim-player = { version = "0.1.0", path = "fernim-player" }
+fernim-slides = { version = "0.1.0", path = "fernim-slides" }
+fernim-render = { version = "0.1.0", path = "fernim-render" }
+fernim-rubik = { version = "0.1.0", path = "fernim-rubik" }
+fernim-stats = { version = "0.1.0", path = "fernim-stats" }
+fernim-svg = { version = "0.1.0", path = "fernim-svg" }
+fernim-text = { version = "0.1.0", path = "fernim-text" }
+fernim-video = { version = "0.1.0", path = "fernim-video" }
+fernim-waves = { version = "0.1.0", path = "fernim-waves" }
+
+# Full debug info made each test binary about 480 MB, most of it from
+# dependencies. Line tables keep file and line numbers in backtraces.
+[profile.dev]
+debug = "line-tables-only"
+
+# It works out the orbitals, which is slow without it.
+[profile.dev.package.fernim-chemistry]
+opt-level = 2
+
+[profile.dev.package."*"]
+debug = false

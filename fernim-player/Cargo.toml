@@ -1,0 +1,18 @@
+[package]
+name = "fernim-player"
+description = "The preview window of fernim, a math animation engine"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+keywords = ["animation", "math", "fernim"]
+categories = ["graphics"]
+
+[dependencies]
+fernim-core.workspace = true
+fernim-render.workspace = true
+# The default features are those that a window needs in Linux: X11, Wayland, and the title
+# bar in the desktops that draw none, like GNOME.
+winit = "0.30"

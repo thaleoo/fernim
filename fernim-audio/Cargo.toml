@@ -1,0 +1,19 @@
+[package]
+name = "fernim-audio"
+description = "Music, voices and sound effects for the scenes of fernim"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+keywords = ["animation", "math", "fernim"]
+categories = ["graphics"]
+
+[dependencies]
+fernim-core.workspace = true
+serde = { version = "1", features = ["derive"], optional = true }
+
+[features]
+# To save the sounds with their scenes: see `fernim_core::file`.
+files = ["dep:serde", "fernim-core/files"]

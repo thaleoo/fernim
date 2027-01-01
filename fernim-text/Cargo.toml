@@ -1,0 +1,30 @@
+[package]
+name = "fernim-text"
+description = "Text and formulas for fernim, typeset with Typst"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+keywords = ["animation", "math", "fernim"]
+categories = ["graphics"]
+
+[dependencies]
+fernim-core.workspace = true
+glam = "0.32"
+typst = "=0.15.1"
+typst-layout = "=0.15.1"
+typst-assets = { version = "=0.15.1", features = ["fonts"] }
+ttf-parser = "0.25.1"
+fontdb = "0.23"
+serde = { version = "1", features = ["derive"], optional = true }
+
+[features]
+# To save formulas, texts and numbers: see `fernim_core::file`.
+files = ["dep:serde", "fernim-core/files"]
+
+[dev-dependencies]
+# Without a version, so that it is left out of crates.io: each one tests with the other.
+fernim-render = { path = "../fernim-render" }
+png = "0.18"

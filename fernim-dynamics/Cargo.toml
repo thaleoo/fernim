@@ -1,0 +1,16 @@
+[package]
+name = "fernim-dynamics"
+description = "Differential equations, pendulums, springs and maps for fernim"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+keywords = ["animation", "math", "fernim"]
+categories = ["graphics", "science"]
+
+[dependencies]
+fernim-core.workspace = true
+fernim-macros.workspace = true
+glam = "0.32"

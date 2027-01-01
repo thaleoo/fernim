@@ -1,0 +1,314 @@
+[package]
+name = "fernim"
+description = "Math animation engine: record a scene in Rust, render it to MP4, GIF, WebM or PNG"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+readme = "../README.md"
+keywords = ["animation", "math", "manim", "graphics", "video"]
+categories = ["graphics", "mathematics", "multimedia::video", "rendering", "visualization"]
+# They read files that are out of the crate.
+exclude = ["tests/guide.rs", "tests/snippets.rs"]
+
+[package.metadata.docs.rs]
+all-features = true
+
+[dependencies]
+fernim-core.workspace = true
+fernim-render.workspace = true
+fernim-macros.workspace = true
+fernim-text = { workspace = true, optional = true }
+fernim-svg = { workspace = true, optional = true }
+fernim-player = { workspace = true, optional = true }
+fernim-slides = { workspace = true, optional = true }
+fernim-audio = { workspace = true, optional = true }
+fernim-video = { workspace = true, optional = true }
+fernim-fourier = { workspace = true, optional = true }
+fernim-waves = { workspace = true, optional = true }
+fernim-bio = { workspace = true, optional = true }
+fernim-geo = { workspace = true, optional = true }
+fernim-physics = { workspace = true, optional = true }
+fernim-circuits = { workspace = true, optional = true }
+fernim-algorithms = { workspace = true, optional = true }
+fernim-chemistry = { workspace = true, optional = true }
+fernim-rubik = { workspace = true, optional = true }
+fernim-stats = { workspace = true, optional = true }
+fernim-dynamics = { workspace = true, optional = true }
+clap = { version = "4", features = ["derive"] }
+# wasmbind does nothing outside wasm32, where indicatif does not compile without it.
+indicatif = { version = "0.18", default-features = false, features = ["wasmbind"] }
+# The terminal of indicatif, which does not tell its width.
+console = { version = "0.16", default-features = false, features = ["std"] }
+inventory = { version = "0.3", optional = true }
+serde = { version = "1", features = ["derive"], optional = true }
+
+[features]
+default = ["audio", "auto-register", "files", "images", "text", "svg", "player", "slides", "video"]
+auto-register = ["dep:inventory"]
+# fernim::file, to save objects and open them again. Brings in serde and serde_json.
+files = ["dep:serde", "fernim-core/files", "fernim-audio?/files", "fernim-video?/files", "fernim-text?/files", "fernim-svg?/files", "fernim-fourier?/files"]
+# ImageItem::open, to read PNG and JPEG files. Brings in image.
+images = ["fernim-core/images"]
+# Tex, Text, DecimalNumber and the numbers of the axes. Brings in Typst, most of the build time.
+text = ["dep:fernim-text", "fernim-slides?/text"]
+# SvgItem. Brings in usvg.
+svg = ["dep:fernim-svg"]
+# Sound, music, voices and subtitles. Brings in nothing.
+audio = ["dep:fernim-audio"]
+# Videos inside of a scene, with their sound. Brings in nothing.
+video = ["audio", "dep:fernim-video"]
+# The window of -p. Brings in winit.
+player = ["dep:fernim-player"]
+# --present, which shows a scene slide by slide. Brings in nothing but the window.
+slides = ["player", "dep:fernim-slides"]
+
+# Plugins: each one is a crate for a subject, and none is on by default.
+plugins = ["dynamics", "stats", "rubik", "chemistry", "algorithms", "circuits", "physics", "geo", "bio", "waves", "fourier"]
+fourier = ["dep:fernim-fourier"]
+waves = ["dep:fernim-waves"]
+bio = ["dep:fernim-bio"]
+geo = ["dep:fernim-geo"]
+physics = ["dep:fernim-physics"]
+circuits = ["dep:fernim-circuits"]
+algorithms = ["dep:fernim-algorithms"]
+chemistry = ["dep:fernim-chemistry"]
+rubik = ["dep:fernim-rubik"]
+stats = ["dep:fernim-stats"]
+dynamics = ["dep:fernim-dynamics"]
+
+[dev-dependencies]
+# in_memory: a terminal in memory, to test the progress bar.
+indicatif = { version = "0.18", default-features = false, features = ["in_memory"] }
+png = "0.18"
+serde = { version = "1", features = ["derive"] }
+
+# One thing of fernim in each.
+[[example]]
+name = "shapes"
+required-features = ["auto-register"]
+
+[[example]]
+name = "code"
+required-features = ["auto-register", "text"]
+
+[[example]]
+name = "axes_3d"
+required-features = ["auto-register", "text"]
+
+[[example]]
+name = "tables"
+required-features = ["auto-register", "text"]
+
+[[example]]
+name = "logo"
+required-features = ["auto-register", "text"]
+
+[[example]]
+name = "overlay"
+required-features = ["auto-register", "text"]
+
+[[example]]
+name = "transitions"
+required-features = ["auto-register", "text"]
+
+[[example]]
+name = "glow"
+required-features = ["auto-register", "text"]
+
+[[example]]
+name = "orbit"
+required-features = ["auto-register", "text"]
+
+[[example]]
+name = "random"
+required-features = ["auto-register", "text"]
+
+[[example]]
+name = "dynamics"
+required-features = ["auto-register", "dynamics", "text"]
+
+[[example]]
+name = "stats"
+required-features = ["auto-register", "stats", "text"]
+
+[[example]]
+name = "rubik"
+required-features = ["auto-register", "rubik", "text"]
+
+[[example]]
+name = "chemistry"
+required-features = ["auto-register", "chemistry", "text"]
+
+[[example]]
+name = "algorithms"
+required-features = ["auto-register", "algorithms", "text"]
+
+[[example]]
+name = "circuits"
+required-features = ["auto-register", "circuits", "text"]
+
+[[example]]
+name = "physics"
+required-features = ["auto-register", "physics", "text"]
+
+[[example]]
+name = "geo"
+required-features = ["auto-register", "geo", "text"]
+
+[[example]]
+name = "bio"
+required-features = ["auto-register", "bio", "text"]
+
+[[example]]
+name = "waves"
+required-features = ["auto-register", "waves", "text"]
+
+[[example]]
+name = "sound"
+required-features = ["audio", "auto-register", "text"]
+
+[[example]]
+name = "video"
+required-features = ["auto-register", "text", "video"]
+
+[[example]]
+name = "typing"
+required-features = ["auto-register", "text"]
+
+[[example]]
+name = "custom"
+required-features = ["auto-register", "text"]
+
+[[example]]
+name = "combine"
+required-features = ["auto-register", "text"]
+
+[[example]]
+name = "textures"
+required-features = ["auto-register", "images"]
+
+[[example]]
+name = "fields"
+required-features = ["auto-register"]
+
+[[example]]
+name = "around"
+required-features = ["auto-register", "text"]
+
+[[example]]
+name = "lights"
+required-features = ["auto-register", "text"]
+
+[[example]]
+name = "arrows_3d"
+required-features = ["auto-register", "text"]
+
+[[example]]
+name = "formulas"
+required-features = ["auto-register", "text"]
+
+[[example]]
+name = "updaters"
+required-features = ["auto-register", "text"]
+
+[[example]]
+name = "graphs"
+required-features = ["auto-register", "files", "text"]
+
+[[example]]
+name = "planes"
+required-features = ["auto-register", "text"]
+
+[[example]]
+name = "data"
+required-features = ["auto-register", "text"]
+
+[[example]]
+name = "camera"
+required-features = ["auto-register", "text"]
+
+[[example]]
+name = "frame_effects"
+required-features = ["auto-register"]
+
+[[example]]
+name = "motion"
+required-features = ["auto-register", "text"]
+
+[[example]]
+name = "running"
+required-features = ["auto-register", "fourier", "text"]
+
+[[example]]
+name = "lesson"
+required-features = ["auto-register", "files", "text"]
+
+[[example]]
+name = "svg"
+required-features = ["auto-register", "svg"]
+
+[[example]]
+name = "bench"
+required-features = ["fourier", "text"]
+
+[[example]]
+name = "log_axes"
+required-features = ["auto-register", "text"]
+
+[[example]]
+name = "polar_complex"
+required-features = ["auto-register", "text"]
+
+# gallery/: scenes to look at. They run as the others, with --example.
+[[example]]
+name = "glass"
+path = "gallery/glass.rs"
+required-features = ["auto-register"]
+
+[[example]]
+name = "solids"
+path = "gallery/solids.rs"
+required-features = ["auto-register"]
+
+[[example]]
+name = "shaders"
+path = "gallery/shaders.rs"
+required-features = ["auto-register", "text"]
+
+[[example]]
+name = "masks"
+path = "gallery/masks.rs"
+required-features = ["auto-register", "text"]
+
+[[example]]
+name = "fourier"
+path = "gallery/fourier.rs"
+required-features = ["auto-register", "fourier", "svg", "text"]
+
+[[example]]
+name = "letters"
+path = "gallery/letters.rs"
+required-features = ["auto-register", "text"]
+
+[[example]]
+name = "collisions"
+path = "gallery/collisions.rs"
+required-features = ["auto-register"]
+
+[[example]]
+name = "lorenz"
+path = "gallery/lorenz.rs"
+required-features = ["auto-register"]
+
+[[example]]
+name = "roulette"
+path = "gallery/roulette.rs"
+required-features = ["auto-register", "text"]
+
+[[example]]
+name = "globe"
+path = "gallery/globe.rs"
+required-features = ["auto-register", "images"]

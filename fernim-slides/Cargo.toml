@@ -1,0 +1,21 @@
+[package]
+name = "fernim-slides"
+description = "Presents the slides of a scene of fernim, a math animation engine"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+keywords = ["animation", "math", "fernim", "slides", "presentation"]
+categories = ["graphics"]
+
+[dependencies]
+fernim-core.workspace = true
+fernim-player.workspace = true
+fernim-render.workspace = true
+fernim-text = { workspace = true, optional = true }
+
+[features]
+# The window of the notes, which are text. Without it they go to the standard output.
+text = ["dep:fernim-text"]

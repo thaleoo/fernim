@@ -1,0 +1,31 @@
+[package]
+name = "fernim-core"
+description = "Scenes, objects, animations and the camera of fernim, a math animation engine"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+keywords = ["animation", "math", "fernim"]
+categories = ["graphics"]
+
+[dependencies]
+glam = "0.32"
+kurbo = "0.13"
+linesweeper = "0.5"
+image = { version = "0.25.4", default-features = false, features = ["png", "jpeg"], optional = true }
+serde = { version = "1", features = ["derive"], optional = true }
+# preserve_order: the name of an object goes before its parameters. float_roundtrip: an `f64`
+# comes back as it was.
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"], optional = true }
+
+[features]
+# `ImageItem::open`, to read PNG and JPEG files.
+images = ["dep:image"]
+# `file`, to save objects as text and read them back.
+files = ["dep:serde", "dep:serde_json", "glam/serde"]
+
+[dev-dependencies]
+image = { version = "0.25.4", default-features = false, features = ["png", "jpeg"] }
+png = "0.18"

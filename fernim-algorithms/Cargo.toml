@@ -1,0 +1,17 @@
+[package]
+name = "fernim-algorithms"
+description = "Sorting, trees, lists, graphs and mazes for fernim"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+keywords = ["animation", "math", "fernim"]
+categories = ["graphics", "science"]
+
+[dependencies]
+fernim-core.workspace = true
+fernim-macros.workspace = true
+fernim-text.workspace = true
+glam = "0.32"

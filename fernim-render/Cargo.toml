@@ -1,0 +1,26 @@
+[package]
+name = "fernim-render"
+description = "Draws the scenes of fernim on the GPU, and writes their videos"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+keywords = ["animation", "math", "fernim"]
+categories = ["graphics"]
+
+[dependencies]
+fernim-core.workspace = true
+glam = "0.32"
+lyon = "1"
+wgpu = "28"
+pollster = "0.3"
+raw-window-handle = "0.6"
+png = "0.18"
+rayon = "1"
+
+[dev-dependencies]
+# Without a version, so that it is left out of crates.io: each one tests with the other.
+fernim-text = { path = "../fernim-text" }
+glam = "0.32"
