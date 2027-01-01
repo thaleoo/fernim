@@ -1,0 +1,63 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_INCREMENTAL: 0
+  # there are many programs of tests, and the disk of a runner is small
+  CARGO_PROFILE_DEV_DEBUG: 0
+  CARGO_TERM_COLOR: always
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  tests:
+    name: ${{ matrix.part.name }} (${{ matrix.system }})
+    runs-on: ${{ matrix.system }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        system: [ubuntu-latest, windows-latest, macos-latest]
+        part:
+          - name: crates
+            crates: --workspace --exclude fernim
+          - name: fernim
+            crates: -p fernim
+    steps:
+      - uses: actions/checkout@v7
+
+      # A runner has no GPU. On Linux and Windows a driver draws on the processor.
+      - name: ffmpeg and a driver (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg mesa-vulkan-drivers
+      - name: ffmpeg (Windows)
+        if: runner.os == 'Windows'
+        run: choco install ffmpeg --no-progress -y
+      - name: ffmpeg (macOS)
+        if: runner.os == 'macOS'
+        run: brew install ffmpeg
+
+      - name: Rust
+        run: rustup toolchain install stable --profile minimal && rustup default stable && rustc -V
+
+      - name: Tests
+        run: cargo test --locked ${{ matrix.part.crates }} --all-features --lib --bins --tests --no-fail-fast
+      - name: Examples of the docs
+        if: ${{ !cancelled() }}
+        run: cargo test --locked ${{ matrix.part.crates }} --all-features --doc --no-fail-fast
+      - name: Examples
+        if: ${{ !cancelled() && matrix.part.name == 'fernim' }}
+        run: cargo check --locked -p fernim --all-features --examples

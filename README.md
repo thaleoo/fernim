@@ -114,7 +114,8 @@ cargo run --release -p fernim --example glow -- attractor -p
 The first build takes some minutes, most of them for Typst. The next ones only build your own code.
 
 > [!NOTE]
-> fernim is young. Its API still changes without notice, and it has only been tested on Linux.
+> fernim is young. Its API still changes without notice. Its tests pass on Linux, Windows and macOS, but
+> it has only been used on Linux.
 
 ## Learn more
 

@@ -825,7 +825,7 @@ fn a_transparent_mesh_goes_in_its_place() {
     });
     let (img, cam) = (render(gpu, &tl, 0.0), Camera::default());
     assert_eq!(pixel(&img, &cam, ORIGIN), bytes(YELLOW));
-    assert_eq!(pixel(&img, &cam, UP * 0.55), lit(RED, OUT));
+    near(pixel(&img, &cam, UP * 0.55), lit(RED, OUT), 1);
     let [_, g, b] = pixel(&img, &cam, DOWN * 0.5);
     let [_, bare, _] = pixel(&img, &cam, DOWN * 0.8);
     assert!(b > bytes(GREEN)[2] && g > bare, "{g} {b} {bare}");

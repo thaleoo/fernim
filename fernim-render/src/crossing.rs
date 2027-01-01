@@ -44,6 +44,30 @@ pub(crate) struct Colors {
     pub color: &'static str,
 }
 
+/// The depth of each sample. That of `clip` is of some place of the pixel, which Direct3D and Metal
+/// choose, and there what is on the same plane could be at two depths.
+const OF_SAMPLES: &str = "
+@vertex
+fn vs_main(v: VsIn) -> VsOut {
+    var out = plain(v);
+    out.deep = out.clip.zw;
+    return out;
+}
+
+fn place(v: VsOut) -> vec4<f32> {
+    return vec4<f32>(v.clip.xy, v.deep.x / v.deep.y, v.clip.w);
+}
+";
+
+/// The same where a pixel has only one.
+const OF_PIXELS: &str = "
+const sample = 0u;
+
+fn place(v: VsOut) -> vec4<f32> {
+    return v.clip;
+}
+";
+
 /// In which of the groups the depths are, and of what.
 const DEPTHS: &str = "
 struct Peel {
@@ -83,9 +107,10 @@ fn is_left(at: vec4<f32>, own: vec2<f32>, index: u32) -> bool {
 
 @fragment
 fn fs_layer(v: VsOut MORE SAMPLE) -> @builtin(frag_depth) f32 {
-    let own = own_depth(v.clip);
+    let at = place(v);
+    let own = own_depth(at);
     let base = BASE;
-    if base.a <= 0.0 || !is_left(v.clip, own, sample) {
+    if base.a <= 0.0 || !is_left(at, own, sample) {
         discard;
     }
     return clamp(own.x, 0.0, 1.0);
@@ -93,12 +118,13 @@ fn fs_layer(v: VsOut MORE SAMPLE) -> @builtin(frag_depth) f32 {
 
 @fragment
 fn fs_peel(v: VsOut MORE SAMPLE) -> @location(0) vec4<f32> {
-    let own = own_depth(v.clip);
+    let at = place(v);
+    let own = own_depth(at);
     let base = BASE;
-    if !is_left(v.clip, own, sample) {
+    if !is_left(at, own, sample) {
         discard;
     }
-    if peel.has.z == 1u && own.x > textureLoad(this_depth, vec2<i32>(v.clip.xy), i32(sample)) + own.y {
+    if peel.has.z == 1u && own.x > textureLoad(this_depth, vec2<i32>(at.xy), i32(sample)) + own.y {
         discard;
     }
     return COLOR;
@@ -115,7 +141,7 @@ pub(crate) fn shader(source: &str, colors: &Colors, group: u32, samples: u32) ->
             ", @builtin(sample_index) sample: u32",
         ),
     };
-    let mut depths = DEPTHS
+    let depths = DEPTHS
         .replace("GROUP", &group.to_string())
         .replace("DEPTH", depth)
         .replace("IS_MESH", &colors.is_mesh.to_string())
@@ -124,9 +150,15 @@ pub(crate) fn shader(source: &str, colors: &Colors, group: u32, samples: u32) ->
         .replace("BASE", colors.base)
         .replace("COLOR", colors.color);
     if samples == 1 {
-        depths.push_str("const sample = 0u;\n");
+        return format!("{source}{OF_PIXELS}{depths}");
     }
-    format!("{source}{depths}")
+    let deep =
+        "struct VsOut {\n    @location(8) @interpolate(perspective, sample) deep: vec2<f32>,";
+    let source = source
+        .replace("struct VsOut {", deep)
+        .replace("return VsOut(", "return VsOut(vec2<f32>(), ")
+        .replace("@vertex\nfn vs_main(", "fn plain(");
+    format!("{source}{OF_SAMPLES}{depths}")
 }
 
 /// What the shaders know besides the depths, as they have it.

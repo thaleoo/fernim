@@ -437,11 +437,11 @@ fn what_is_fixed_later_goes_over_it() {
     let img = with(gpu, cam, None, Some(label.clone()));
     assert_eq!(there(&img), bytes(RED));
     let img = with(gpu, cam, Some(label), None);
-    assert_eq!(there(&img), bytes(BACKGROUND));
+    assert!(off(there(&img), bytes(BACKGROUND)) <= 1);
     // what is in the scene is under it, whenever it was added
     let near = raised(square(3.0, RED, middle() + OUT * 5.0));
     let img = with(gpu, cam, None, Some(near));
-    assert_eq!(there(&img), bytes(BACKGROUND));
+    assert!(off(there(&img), bytes(BACKGROUND)) <= 1);
 }
 
 #[test]

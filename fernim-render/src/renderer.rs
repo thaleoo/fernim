@@ -1669,7 +1669,9 @@ pub(crate) mod tests {
     use fernim_core::prelude::*;
     use std::sync::Arc as Shared;
 
-    /// Every backend takes the shaders. OpenGL ES is the one with the least.
+    /// Every backend takes the shaders. OpenGL ES is the one with the least. On Apple wgpu comes
+    /// without it.
+    #[cfg(not(target_vendor = "apple"))]
     #[test]
     fn the_shaders_work_in_opengl_es() {
         works_in_opengl_es(FLAT_SHADER);
@@ -1707,6 +1709,7 @@ pub(crate) mod tests {
         }
     }
 
+    #[cfg(not(target_vendor = "apple"))]
     fn works_in_opengl_es(shader: &str) {
         use wgpu::naga::{back::glsl, front::wgsl, proc, valid};
         let module = wgsl::parse_str(shader).expect("it is right");
