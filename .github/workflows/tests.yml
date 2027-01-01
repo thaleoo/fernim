@@ -37,7 +37,7 @@ jobs:
           - name: fernim
             crates: -p fernim
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # A runner has no GPU. On Linux and Windows a driver draws on the processor.
       - name: ffmpeg and a driver (Linux)

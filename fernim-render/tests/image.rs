@@ -93,6 +93,11 @@ const VIEWS: [(f32, f32, f32); 6] = [
 #[test]
 fn image_pixels_match_at_1080p() {
     let Some(gpu) = common::gpu() else { return };
+    // it draws on the processor, and mixes some of the next smaller copy of the image
+    if gpu.adapter_name().starts_with("llvmpipe") {
+        println!("skipping: llvmpipe is not exact");
+        return;
+    }
     for (w, h, column, row) in [(200, 120, 0, 0), (201, 63, -700, 300), (1920, 1080, 0, 0)] {
         let tl = large(|sc| {
             let v = image(w, h, noise).build();

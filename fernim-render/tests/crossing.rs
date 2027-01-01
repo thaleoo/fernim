@@ -210,6 +210,30 @@ fn what_is_on_a_plane_goes_with_it() {
     near(pixel(&img, &cam, RIGHT * 0.8), on_red(&[]));
 }
 
+/// Each sample of a pixel has its own depth, also in Direct3D and Metal, which give that of another
+/// place of the pixel at the edge of what is thin.
+#[test]
+fn a_thin_line_on_a_plane_is_whole() {
+    for view in [(30.0, 40.0, 30.0), (0.0, 0.0, 0.0), (20.0, 30.0, 40.0)] {
+        for side in [2.0, 3.5] {
+            let Some((img, cam)) = shot(0.0, |sc| {
+                sc.add(Sphere(side).fill(BLUE, 0.3));
+                sc.add(Square(side).fill(RED, 1.0).stroke(RED, 0.0));
+                sc.add(Square(side / 2.0).fill(WHITE, 0.5).stroke(YELLOW, 20.0));
+                look(sc, view);
+            }) else {
+                return;
+            };
+            let line = through(&[(BLUE, 0.3), (YELLOW, 1.0)]);
+            for i in -50..=50 {
+                let (across, along) = (side / 4.0, side / 4.0 * i as f32 / 52.0);
+                near(pixel(&img, &cam, Vec3::new(across, along, 0.0)), line);
+                near(pixel(&img, &cam, Vec3::new(along, across, 0.0)), line);
+            }
+        }
+    }
+}
+
 #[test]
 fn a_ring_around_a_ball_that_fades() {
     // the ring is flat and does not fade: it goes behind the ball and before it
