@@ -28,11 +28,11 @@ xkbcommon, when it opens; building it needs none of their development packages.
 
 ## Using fernim in your project
 
-fernim is not on crates.io yet. Depend on it through git:
+Add it to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-fernim = { git = "https://github.com/thaleoo/fernim" }
+fernim = "0.1"
 ```
 
 or, with a local checkout, through the `fernim` directory inside it:
@@ -1240,7 +1240,7 @@ and what is done with it.
 They are in the plugin `dynamics`, which is not on by default:
 
 ```toml
-fernim = { git = "https://github.com/thaleoo/fernim", features = ["dynamics"] }
+fernim = { version = "0.1", features = ["dynamics"] }
 ```
 
 ```rust
@@ -1278,7 +1278,7 @@ sc.play(Swing(double).duration(5.0));
 They are in the plugin `stats`, which is not on by default:
 
 ```toml
-fernim = { git = "https://github.com/thaleoo/fernim", features = ["stats"] }
+fernim = { version = "0.1", features = ["stats"] }
 ```
 
 ```rust
@@ -1331,7 +1331,7 @@ let is_not = test.rejects(0.05); // no: p is 0.12
 It is in the plugin `rubik`, which is not on by default:
 
 ```toml
-fernim = { git = "https://github.com/thaleoo/fernim", features = ["rubik"] }
+fernim = { version = "0.1", features = ["rubik"] }
 ```
 
 ```rust
@@ -1362,7 +1362,7 @@ sc.play(Twist(cube, back).duration(8.0));
 They are in the plugin `chemistry`, which is not on by default:
 
 ```toml
-fernim = { git = "https://github.com/thaleoo/fernim", features = ["chemistry"] }
+fernim = { version = "0.1", features = ["chemistry"] }
 ```
 
 ```rust
@@ -1414,7 +1414,7 @@ sc.play(FadeIn(shape));
 They are in the plugin `algorithms`, which is not on by default:
 
 ```toml
-fernim = { git = "https://github.com/thaleoo/fernim", features = ["algorithms"] }
+fernim = { version = "0.1", features = ["algorithms"] }
 ```
 
 ```rust
@@ -1468,7 +1468,7 @@ let way = Edges::new(5, edges).shortest(0).way_to(4); // [0, 3, 4]
 They are in the plugin `circuits`, which is not on by default:
 
 ```toml
-fernim = { git = "https://github.com/thaleoo/fernim", features = ["circuits"] }
+fernim = { version = "0.1", features = ["circuits"] }
 ```
 
 ```rust
@@ -1524,7 +1524,7 @@ let bits = sc.get(sum).outputs(); // [false, true]
 They are in the plugin `physics`, which is not on by default:
 
 ```toml
-fernim = { git = "https://github.com/thaleoo/fernim", features = ["physics"] }
+fernim = { version = "0.1", features = ["physics"] }
 ```
 
 ```rust
@@ -1567,7 +1567,7 @@ sc.play(FadeIn(charges));
 They are in the plugin `geo`, which is not on by default:
 
 ```toml
-fernim = { git = "https://github.com/thaleoo/fernim", features = ["geo"] }
+fernim = { version = "0.1", features = ["geo"] }
 ```
 
 ```rust
@@ -1607,7 +1607,7 @@ of a map of the whole world: the smallest countries are not there.
 They are in the plugin `bio`, which is not on by default:
 
 ```toml
-fernim = { git = "https://github.com/thaleoo/fernim", features = ["bio"] }
+fernim = { version = "0.1", features = ["bio"] }
 ```
 
 ```rust
@@ -1651,7 +1651,7 @@ sc.play((FadeOut(dna), FadeOut(rna), Create(fern)));
 They are in the plugin `waves`, which is not on by default:
 
 ```toml
-fernim = { git = "https://github.com/thaleoo/fernim", features = ["waves"] }
+fernim = { version = "0.1", features = ["waves"] }
 ```
 
 ```rust
@@ -1691,7 +1691,7 @@ What draws the outline of a figure with vectors that turn is in another plugin:
 They are in the plugin `fourier`, which is not on by default:
 
 ```toml
-fernim = { git = "https://github.com/thaleoo/fernim", features = ["fourier"] }
+fernim = { version = "0.1", features = ["fourier"] }
 ```
 
 ```rust
@@ -2609,7 +2609,7 @@ what you do not use:
 
 ```toml
 [dependencies]
-fernim = { git = "https://github.com/thaleoo/fernim", default-features = false, features = ["svg", "auto-register"] }
+fernim = { version = "0.1", default-features = false, features = ["svg", "auto-register"] }
 ```
 
 ## Flags
