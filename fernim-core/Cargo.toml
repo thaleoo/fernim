@@ -10,6 +10,9 @@ repository.workspace = true
 keywords = ["animation", "math", "fernim"]
 categories = ["graphics"]
 
+[package.metadata.docs.rs]
+all-features = true
+
 [dependencies]
 glam = "0.32"
 kurbo = "0.13"

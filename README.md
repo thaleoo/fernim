@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
-  <img src="assets/logo-light.svg" alt="fernim" width="340">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/thaleoo/fernim/main/assets/logo-dark.svg">
+  <img src="https://raw.githubusercontent.com/thaleoo/fernim/main/assets/logo-light.svg" alt="fernim" width="340">
 </picture>
 
 **Math animations, written in Rust**
@@ -10,20 +10,20 @@
 Write an animation as a function, watch it in a window while you change it, and render it to MP4,
 WebM, GIF or PNG.
 
-[Guide](docs/guide.md) · [Examples](fernim/examples) · [Gallery](fernim/gallery) · [Contributing](CONTRIBUTING.md)
+[Guide](https://github.com/thaleoo/fernim/blob/main/docs/guide.md) · [Examples](https://github.com/thaleoo/fernim/tree/main/fernim/examples) · [Gallery](https://github.com/thaleoo/fernim/tree/main/fernim/gallery) · [Contributing](https://github.com/thaleoo/fernim/blob/main/CONTRIBUTING.md)
 
 </div>
 
 <table>
   <tr>
-    <td width="33%"><img src="assets/letters.gif" alt="A grid of letters is rolled up into rings by the complex exponential"></td>
-    <td width="33%"><img src="assets/attractor.gif" alt="Sixty lights with tails go around the Lorenz attractor"></td>
-    <td width="33%"><img src="assets/surface.gif" alt="A ball goes around over a wavy surface with its axes"></td>
+    <td width="33%"><img src="https://raw.githubusercontent.com/thaleoo/fernim/main/assets/letters.gif" alt="A grid of letters is rolled up into rings by the complex exponential"></td>
+    <td width="33%"><img src="https://raw.githubusercontent.com/thaleoo/fernim/main/assets/attractor.gif" alt="Sixty lights with tails go around the Lorenz attractor"></td>
+    <td width="33%"><img src="https://raw.githubusercontent.com/thaleoo/fernim/main/assets/surface.gif" alt="A ball goes around over a wavy surface with its axes"></td>
   </tr>
   <tr>
-    <td align="center"><a href="fernim/gallery/letters.rs">Complex exponential</a></td>
-    <td align="center"><a href="fernim/examples/glow.rs">Lorenz attractor</a></td>
-    <td align="center"><a href="fernim/examples/axes_3d.rs">Surface on 3D axes</a></td>
+    <td align="center"><a href="https://github.com/thaleoo/fernim/blob/main/fernim/gallery/letters.rs">Complex exponential</a></td>
+    <td align="center"><a href="https://github.com/thaleoo/fernim/blob/main/fernim/examples/glow.rs">Lorenz attractor</a></td>
+    <td align="center"><a href="https://github.com/thaleoo/fernim/blob/main/fernim/examples/axes_3d.rs">Surface on 3D axes</a></td>
   </tr>
 </table>
 
@@ -69,7 +69,7 @@ fn main() {
 ```
 
 <div align="center">
-  <img src="assets/slope.gif" alt="A tangent goes along a sine, and its slope draws the cosine" width="720">
+  <img src="https://raw.githubusercontent.com/thaleoo/fernim/main/assets/slope.gif" alt="A tangent goes along a sine, and its slope draws the cosine" width="720">
 </div>
 
 ```sh
@@ -89,7 +89,7 @@ cargo run --release -- slope              # render it to outputs/
 - **Sound**, videos inside of a scene, SVG files, and scenes saved as text files.
 - **Plugins** for algorithms, biology, chemistry, circuits, dynamics, Fourier series, maps,
   physics, the Rubik's cube, statistics and waves. Each one is a
-  [feature](docs/guide.md#features-and-build-time) that you turn on if you need it.
+  [feature](https://github.com/thaleoo/fernim/blob/main/docs/guide.md#features-and-build-time) that you turn on if you need it.
 
 ## Installation
 
@@ -119,14 +119,14 @@ The first build takes some minutes, most of them for Typst. The next ones only b
 
 ## Learn more
 
-- The [guide](docs/guide.md) goes through everything, from the first scene to objects of your own.
-- [Coming from Manim](docs/guide.md#coming-from-manim) says what each thing is called here.
-- [`examples`](fernim/examples) has short scenes, each file about one thing, and
-  [`gallery`](fernim/gallery) has others to look at.
-- [`editors`](editors) has snippets for VS Code and Zed.
+- The [guide](https://github.com/thaleoo/fernim/blob/main/docs/guide.md) goes through everything, from the first scene to objects of your own.
+- [Coming from Manim](https://github.com/thaleoo/fernim/blob/main/docs/guide.md#coming-from-manim) says what each thing is called here.
+- [`examples`](https://github.com/thaleoo/fernim/tree/main/fernim/examples) has short scenes, each file about one thing, and
+  [`gallery`](https://github.com/thaleoo/fernim/tree/main/fernim/gallery) has others to look at.
+- [`editors`](https://github.com/thaleoo/fernim/tree/main/editors) has snippets for VS Code and Zed.
 
-To report a bug or change something, see [CONTRIBUTING.md](CONTRIBUTING.md).
+To report a bug or change something, see [CONTRIBUTING.md](https://github.com/thaleoo/fernim/blob/main/CONTRIBUTING.md).
 
 ## License
 
-[MIT](LICENSE)
+[MIT](https://github.com/thaleoo/fernim/blob/main/LICENSE)
