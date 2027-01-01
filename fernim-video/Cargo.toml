@@ -10,6 +10,9 @@ repository.workspace = true
 keywords = ["animation", "math", "fernim"]
 categories = ["graphics"]
 
+[package.metadata.docs.rs]
+all-features = true
+
 [dependencies]
 fernim-core.workspace = true
 fernim-audio.workspace = true
