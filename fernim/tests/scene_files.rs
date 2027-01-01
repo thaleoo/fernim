@@ -918,7 +918,7 @@ fn what_is_code_is_told_with_its_line() {
         sc.wait(0.5);
     });
     let told: Vec<String> = saved.left_out.iter().map(LeftOut::to_string).collect();
-    let at = |by: u32| format!("fernim/tests/scene_files.rs:{}: ", first + by);
+    let at = |by: u32| format!("{}:{}: ", file!(), first + by);
     assert_eq!(told.len(), 4, "{told:#?}");
     assert!(told[0].starts_with(&at(3)), "{told:#?}");
     assert!(

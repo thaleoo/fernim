@@ -520,6 +520,7 @@ pub(crate) mod tests {
     }
 
     /// The whole code of those that are ready, and that of [`HALVE`].
+    #[cfg(not(target_vendor = "apple"))] // where nothing asks for them
     pub(crate) fn all_shaders() -> Vec<String> {
         let ready = [
             Shader::glitch(),

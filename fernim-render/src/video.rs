@@ -517,7 +517,8 @@ fn temp_path(path: &Path) -> Result<PathBuf, RenderError> {
         source,
     };
     let abs = std::path::absolute(path).map_err(io_err)?;
-    let (Some(dir), Some(stem)) = (abs.parent(), abs.file_stem()) else {
+    // from `path`, as Windows solves the `..` in the absolute one
+    let (Some(dir), Some(stem)) = (abs.parent(), path.file_stem()) else {
         return Err(io_err(io::Error::new(
             io::ErrorKind::InvalidInput,
             "the output path has no file name",

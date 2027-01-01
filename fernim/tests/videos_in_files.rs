@@ -73,16 +73,19 @@ fn a_scene_with_videos_comes_back() {
     assert!(again.missing().is_empty());
     let clip: Option<Handle<fernim::video::Video>> = again.get("video_item");
     assert!(clip.is_some());
-    let (a, b) = (saved.scene.finish(), again.scene.finish());
-    assert_eq!(a.duration(), b.duration());
-    let mut t = 0.0;
-    while t < a.duration() {
-        assert_eq!(seen(&a, t).len(), 2, "at {t}");
-        assert!(seen(&a, t) == seen(&b, t), "at {t}\n{text}");
-        t += 0.13;
+    {
+        let (a, b) = (saved.scene.finish(), again.scene.finish());
+        assert_eq!(a.duration(), b.duration());
+        let mut t = 0.0;
+        while t < a.duration() {
+            assert_eq!(seen(&a, t).len(), 2, "at {t}");
+            assert!(seen(&a, t) == seen(&b, t), "at {t}\n{text}");
+            t += 0.13;
+        }
+        let (a, b) = (heard(&a), heard(&b));
+        assert!(a == b && a.iter().any(|x| x[0] > 0.2));
     }
-    let (a, b) = (heard(&a), heard(&b));
-    assert!(a == b && a.iter().any(|x| x[0] > 0.2));
+    // Windows does not remove a file that is being read, so the scenes are gone by now
     std::fs::remove_dir_all(dir).unwrap();
 }
 
