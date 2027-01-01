@@ -127,6 +127,12 @@ The first build takes some minutes, most of them for Typst. The next ones only b
 
 To report a bug or change something, see [CONTRIBUTING.md](https://github.com/thaleoo/fernim/blob/main/CONTRIBUTING.md).
 
+## Inspiration
+
+fernim takes inspiration from [JAnim](https://github.com/jkjkil4/JAnim) and from the two editions of
+Manim: [the original](https://github.com/3b1b/manim), by 3Blue1Brown, and
+[that of the community](https://github.com/ManimCommunity/manim).
+
 ## License
 
 [MIT](https://github.com/thaleoo/fernim/blob/main/LICENSE)
