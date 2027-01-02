@@ -4,7 +4,7 @@
 
 use fernim::prelude::*;
 
-/// The attractor of Lorenz. A thousand points that start in a small ball are everywhere at the end.
+/// The attractor of Lorenz. 1500 points that start in a small ball are everywhere at the end.
 #[scene]
 fn lorenz(sc: &mut Scene) {
     let field =
