@@ -96,11 +96,11 @@ cargo run --release -- slope              # render it to outputs/
 You need Rust 1.92 or newer, a GPU with Vulkan, Metal or DirectX 12, and
 [ffmpeg](https://ffmpeg.org) to render videos.
 
-fernim is not on crates.io yet, so depend on it through git:
+Add fernim to the `Cargo.toml` of your project:
 
 ```toml
 [dependencies]
-fernim = { git = "https://github.com/thaleoo/fernim" }
+fernim = "0.1"
 ```
 
 Or look at the examples first:
